@@ -1,0 +1,104 @@
+:root {
+  --bg: #11131a;
+  --text: #f2efe8;
+  --accent: #e8b04a;
+  --column-width: 220px;   /* roughly how wide each column of tiles is */
+  --gap: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* ---------- Splash screen ---------- */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background: var(--bg);
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+#splash.hidden { opacity: 0; visibility: hidden; }
+#splash h1 { font-size: clamp(2rem, 6vw, 4rem); margin: 0 0 0.5rem; }
+#splash p { font-size: 1.2rem; opacity: 0.8; }
+#open-button {
+  margin-top: 1.5rem;
+  padding: 0.8rem 2.5rem;
+  font: inherit;
+  font-size: 1.2rem;
+  color: var(--bg);
+  background: var(--accent);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* ---------- Header ---------- */
+header { text-align: center; padding: 2.5rem 1rem 1rem; }
+header h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.6rem); }
+.hint { opacity: 0.6; }
+
+/* ---------- Grid ----------
+   CSS columns give a masonry layout: each tile keeps its own shape,
+   so vertical phone videos and landscape videos sit together without cropping. */
+#grid {
+  columns: var(--column-width);
+  column-gap: var(--gap);
+  padding: 0 var(--gap) var(--gap);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.tile {
+  position: relative;
+  break-inside: avoid;
+  margin: 0 0 var(--gap);   /* figure has default side margins */
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #000;
+  /* Entrance animation, staggered per tile via --delay set in script.js */
+  opacity: 0;
+  transform: translateY(30px);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+body.opened .tile { animation: rise 0.7s ease forwards; animation-delay: var(--delay); }
+@keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+.tile video {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(0.6) brightness(0.75);
+  transition: filter 0.4s ease;
+}
+
+.tile .name {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 2rem 1rem 0.8rem;
+  font-size: 1.2rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* Playing tile: full colour, lifted, name slides away */
+.tile.playing video { filter: none; }
+.tile.playing { box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); }
+.tile.playing .name { transform: translateY(100%); opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile, .tile video, .tile .name, #splash { transition: none; }
+  body.opened .tile { animation: none; opacity: 1; transform: none; }
+}

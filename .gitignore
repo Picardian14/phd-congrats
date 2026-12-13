@@ -1,0 +1,4 @@
+# raw clips from Drive stay out of the repo; only the compressed ones in videos/ are published
+raw/
+*.MOV
+*.mov
