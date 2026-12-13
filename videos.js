@@ -7,13 +7,6 @@ const VIDEOS = [
     "height": 1280
   },
   {
-    "name": "IMG 0577",
-    "src": "videos/img-0577.mp4",
-    "poster": "videos/img-0577.jpg",
-    "width": 720,
-    "height": 1280
-  },
-  {
     "name": "IMG 0578",
     "src": "videos/img-0578.mp4",
     "poster": "videos/img-0578.jpg",
