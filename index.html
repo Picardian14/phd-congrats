@@ -21,7 +21,19 @@
 
   <main id="grid"></main>
 
-  <script src="videos.js"></script>
-  <script src="script.js"></script>
+  <script>
+    // Browsers keep a cached copy of these files for a while. Asking for a fresh copy on every
+    // visit makes an added or removed video show up immediately, not ~10 minutes later.
+    // videos.js must finish loading before script.js, which builds the tiles from VIDEOS.
+    const fresh = "?v=" + Date.now();
+    const list = document.createElement("script");
+    list.src = "videos.js" + fresh;
+    list.onload = () => {
+      const main = document.createElement("script");
+      main.src = "script.js" + fresh;
+      document.body.append(main);
+    };
+    document.body.append(list);
+  </script>
 </body>
 </html>

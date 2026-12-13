@@ -54,6 +54,8 @@ VIDEOS.forEach((v, i) => {
     tile.addEventListener("click", () => (video.paused ? play() : stop()));
   }
   video.addEventListener("ended", () => tile.classList.remove("playing"));
+  // If the file is missing (e.g. deleted but still listed), drop the tile instead of showing a dead poster
+  video.addEventListener("error", () => tile.remove());
 });
 
 function stopAllExcept(current) {
