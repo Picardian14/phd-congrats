@@ -5,7 +5,11 @@ web-friendly files for the site, and write the list of videos to videos.js.
 Usage:
     python prepare_videos.py path/to/raw_clips
 
-For each clip it makes, inside ./videos/:
+Clips that are already converted and listed in videos.js are skipped, so you can
+rerun it whenever new clips arrive. Existing entries in videos.js (captions you
+edited, their order) are kept; new clips are added at the end.
+
+For each new clip it makes, inside ./videos/:
     <slug>.mp4  720p (short side), H.264 + AAC, "faststart" so it starts playing before fully downloaded
     <slug>.jpg  poster frame shown before the video plays
 Needs ffmpeg and ffprobe on the PATH.
@@ -28,13 +32,21 @@ EXTENSIONS = {".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi"}
 OUT_DIR.mkdir(exist_ok=True)
 raw_files = sorted(p for p in RAW_DIR.iterdir() if p.suffix.lower() in EXTENSIONS)
 
+# Start from the current list, so hand-edited captions and order survive a rerun
 videos = []
+if LIST_FILE.exists():
+    text = LIST_FILE.read_text(encoding="utf-8")
+    videos = json.loads(text[text.index("["):text.rindex("]") + 1])
+listed_srcs = {v["src"] for v in videos}
 for raw in raw_files:
     # The display name comes from the file name: "Anna_Schmidt.mov" -> "Anna Schmidt"
     name = re.sub(r"[_\-]+", " ", raw.stem).strip()
     slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
     mp4 = OUT_DIR / f"{slug}.mp4"
     jpg = OUT_DIR / f"{slug}.jpg"
+    if f"videos/{mp4.name}" in listed_srcs and mp4.exists():
+        print(f"{raw.name:40s}    already on the page, skipped")
+        continue
 
     # Scale so the shorter side is SHORT_SIDE (never upscale), keep even dimensions for H.264.
     # ffmpeg applies phone rotation metadata automatically, so vertical clips stay vertical.

@@ -7,9 +7,15 @@ Plain HTML/CSS/JS, served by GitHub Pages.
 
 1. Download the clips from the Drive folder into a folder, e.g. `raw/` (ignored by git).
    Name each file after the person in it, e.g. `Anna Schmidt.mov`: that becomes the tile's caption.
-2. Run `python prepare_videos.py raw` (needs ffmpeg). It writes 720p MP4s and poster images
-   into `videos/` and rewrites `videos.js`.
+2. Run `python prepare_videos.py raw` (needs ffmpeg). Clips already on the page are skipped;
+   new ones are converted to 720p MP4s with poster images in `videos/` and added at the end
+   of `videos.js`. Captions you edited and the order of existing entries are kept.
 3. Commit and push. The site updates in a minute or two.
+
+## Removing a video
+
+Delete its block in `videos.js` and its `.mp4` and `.jpg` in `videos/`. Also remove the raw
+clip from `raw/` (or the Drive folder), otherwise the next run of the script adds it again.
 
 Settings: the title is in `index.html`, colours and column width at the top of `style.css`,
 and the rewind delay at the top of `script.js`.
