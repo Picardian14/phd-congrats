@@ -73,8 +73,8 @@ const VIDEOS = [
     "name": "IMG 3698",
     "src": "videos/img-3698.mp4",
     "poster": "videos/img-3698.jpg",
-    "width": 1280,
-    "height": 720
+    "width": 720,
+    "height": 1280
   },
   {
     "name": "IMG 3699",
