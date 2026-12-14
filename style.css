@@ -12,7 +12,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Bitcount Prop Single", monospace;
 }
 
 /* ---------- Splash screen ---------- */
@@ -47,7 +47,7 @@ body {
 /* ---------- Header ---------- */
 header { text-align: center; padding: 2.5rem 1rem 1rem; }
 header h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.6rem); }
-.hint { opacity: 0.6; }
+.hint { opacity: 0.6; font-size: 1.15rem; }
 
 /* ---------- Grid ----------
    CSS columns give a masonry layout: each tile keeps its own shape,
@@ -88,7 +88,8 @@ body.opened .tile { animation: rise 0.7s ease forwards; animation-delay: var(--d
   position: absolute;
   left: 0; right: 0; bottom: 0;
   padding: 2rem 1rem 0.8rem;
-  font-size: 1.2rem;
+  font-size: 1.7rem; /* pixel font reads small, so captions are larger than usual */
+  line-height: 1.1;
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
   transition: transform 0.4s ease, opacity 0.4s ease;
 }
