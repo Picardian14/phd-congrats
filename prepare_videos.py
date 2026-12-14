@@ -52,6 +52,15 @@ for raw in raw_files:
     # ffmpeg applies phone rotation metadata automatically, so vertical clips stay vertical.
     scale = (f"scale='if(gt(iw,ih),-2,min({SHORT_SIDE},iw))':"
              f"'if(gt(iw,ih),min({SHORT_SIDE},ih),-2)'")
+    # Newer iPhones record HDR (HLG or PQ). Converted naively to normal video it looks grey and
+    # washed out, so map it down to standard range first (tone mapping), then scale.
+    transfer = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                               "-show_entries", "stream=color_transfer", "-of", "csv=p=0", str(raw)],
+                              capture_output=True, text=True).stdout.strip()
+    if transfer in ("arib-std-b67", "smpte2084"):
+        scale = (f"zscale=tin={transfer}:pin=bt2020:min=bt2020nc:t=linear:npl=100,format=gbrpf32le,"
+                 "zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,"
+                 + scale)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(raw),
                     "-vf", scale, "-c:v", "libx264", "-crf", str(CRF), "-preset", "slow",
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
