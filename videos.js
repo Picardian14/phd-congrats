@@ -173,5 +173,103 @@ const VIDEOS = [
     "poster": "videos/saludo-ale.jpg",
     "width": 720,
     "height": 1280
+  },
+  {
+    "name": "20261214 202825",
+    "src": "videos/20261214-202825.mp4",
+    "poster": "videos/20261214-202825.jpg",
+    "width": 720,
+    "height": 1280
+  },
+  {
+    "name": "20261214 202932",
+    "src": "videos/20261214-202932.mp4",
+    "poster": "videos/20261214-202932.jpg",
+    "width": 720,
+    "height": 1280
+  },
+  {
+    "name": "Alkil",
+    "src": "videos/alkil.mp4",
+    "poster": "videos/alkil.jpg",
+    "width": 576,
+    "height": 1024
+  },
+  {
+    "name": "Basak",
+    "src": "videos/basak.mp4",
+    "poster": "videos/basak.jpg",
+    "width": 478,
+    "height": 850
+  },
+  {
+    "name": "Dr Lao",
+    "src": "videos/dr-lao.mp4",
+    "poster": "videos/dr-lao.jpg",
+    "width": 1024,
+    "height": 576
+  },
+  {
+    "name": "IMG 1430",
+    "src": "videos/img-1430.mp4",
+    "poster": "videos/img-1430.jpg",
+    "width": 720,
+    "height": 1280
+  },
+  {
+    "name": "IdilAlkan 1",
+    "src": "videos/idilalkan-1.mp4",
+    "poster": "videos/idilalkan-1.jpg",
+    "width": 576,
+    "height": 1024
+  },
+  {
+    "name": "PXL 20261214 205741118",
+    "src": "videos/pxl-20261214-205741118.mp4",
+    "poster": "videos/pxl-20261214-205741118.jpg",
+    "width": 720,
+    "height": 1280
+  },
+  {
+    "name": "PXL 20261214 205946697",
+    "src": "videos/pxl-20261214-205946697.mp4",
+    "poster": "videos/pxl-20261214-205946697.jpg",
+    "width": 720,
+    "height": 1280
+  },
+  {
+    "name": "PXL 20261214 210014160",
+    "src": "videos/pxl-20261214-210014160.mp4",
+    "poster": "videos/pxl-20261214-210014160.jpg",
+    "width": 720,
+    "height": 1280
+  },
+  {
+    "name": "PXL 20261214 210032220",
+    "src": "videos/pxl-20261214-210032220.mp4",
+    "poster": "videos/pxl-20261214-210032220.jpg",
+    "width": 720,
+    "height": 1280
+  },
+  {
+    "name": "PXL 20261214 210504769",
+    "src": "videos/pxl-20261214-210504769.mp4",
+    "poster": "videos/pxl-20261214-210504769.jpg",
+    "width": 720,
+    "height": 1280
+  },
+  {
+    "name": "VID 20261214 170301618",
+    "src": "videos/vid-20261214-170301618.mp4",
+    "poster": "videos/vid-20261214-170301618.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "name": "VID 20261214 234343276",
+    "src": "videos/vid-20261214-234343276.mp4",
+    "poster": "videos/vid-20261214-234343276.jpg",
+    "width": 720,
+    "height": 1280
   }
 ];
