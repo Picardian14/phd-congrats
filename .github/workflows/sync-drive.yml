@@ -1,0 +1,62 @@
+# Every hour: look for new clips in the contributions Drive folder, convert them with
+# prepare_videos.py and commit them to main, so they appear on the site.
+# Run it now by hand: Actions tab -> "Publish new Drive videos" -> Run workflow.
+name: Publish new Drive videos
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour at :17 (GitHub may start it a few minutes late)
+  workflow_dispatch:
+
+permissions:
+  contents: write          # to push the new videos to main
+
+concurrency:
+  group: sync-drive        # never two runs at once
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install google-auth requests
+
+      - name: Look for new clips in Drive
+        id: check
+        env:
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+        run: python sync_drive.py --check
+
+      # ffmpeg is only installed when there is something to convert, so empty runs take seconds
+      - name: Install ffmpeg
+        if: steps.check.outputs.new == 'true'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg
+          ffmpeg -hide_banner -filters | grep -q zscale   # needed to tone-map iPhone HDR clips
+
+      - name: Download and convert new clips
+        if: steps.check.outputs.new == 'true'
+        env:
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+        run: python sync_drive.py
+
+      - name: Commit and push to main
+        if: steps.check.outputs.new == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos videos.js .github/drive_seen.json
+          git diff --cached --quiet && exit 0
+          git commit -q -F .git/SYNC_COMMIT_MSG
+          # If Ivan pushed meanwhile, put this commit on top of his. If both changed the same
+          # lines of videos.js, the rebase stops, nothing is pushed, and the next run tries again.
+          git pull --rebase origin main
+          git push origin HEAD:main
