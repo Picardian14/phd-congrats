@@ -215,5 +215,19 @@ const VIDEOS = [
     "poster": "videos/vid-20261214-234343276.jpg",
     "width": 720,
     "height": 1280
+  },
+  {
+    "name": "ROBERYAESTALACOMIDA",
+    "src": "videos/roberyaestalacomida.mp4",
+    "poster": "videos/roberyaestalacomida.jpg",
+    "width": 576,
+    "height": 1024
+  },
+  {
+    "name": "WhatsApp Video 2026 12 13 at 17.37.11",
+    "src": "videos/whatsapp-video-2026-12-13-at-17-37-11.mp4",
+    "poster": "videos/whatsapp-video-2026-12-13-at-17-37-11.jpg",
+    "width": 1024,
+    "height": 576
   }
 ];
