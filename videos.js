@@ -229,5 +229,19 @@ const VIDEOS = [
     "poster": "videos/whatsapp-video-2026-12-13-at-17-37-11.jpg",
     "width": 1024,
     "height": 576
+  },
+  {
+    "name": "Pedro te souhaite bon vacances",
+    "src": "videos/pedro-te-souhaite-bon-vacances.mp4",
+    "poster": "videos/pedro-te-souhaite-bon-vacances.jpg",
+    "width": 576,
+    "height": 1024
+  },
+  {
+    "name": "thomas uruguayoo",
+    "src": "videos/thomas-uruguayoo.mp4",
+    "poster": "videos/thomas-uruguayoo.jpg",
+    "width": 576,
+    "height": 1024
   }
 ];
