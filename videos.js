@@ -1,139 +1,104 @@
 const VIDEOS = [
   {
-    "name": "IMG 0576",
-    "src": "videos/img-0576.mp4",
-    "poster": "videos/img-0576.jpg",
-    "width": 720,
-    "height": 1280
-  },
-  {
-    "name": "IMG 0578",
+    "name": "I think that Lao is a good friend.",
     "src": "videos/img-0578.mp4",
     "poster": "videos/img-0578.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "IMG 0579",
-    "src": "videos/img-0579.mp4",
-    "poster": "videos/img-0579.jpg",
-    "width": 720,
-    "height": 1280
-  },
-  {
-    "name": "IMG 0580",
+    "name": "Dios mio que voz (ignoremos la ultima parte porfa)",
     "src": "videos/img-0580.mp4",
     "poster": "videos/img-0580.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "IMG 0581",
+    "name": "Uh amigo tengo que hacer algo con mi diente",
     "src": "videos/img-0581.mp4",
     "poster": "videos/img-0581.jpg",
     "width": 1280,
     "height": 720
   },
   {
-    "name": "20261213 220144",
+    "name": "Meli",
     "src": "videos/20261213-220144.mp4",
     "poster": "videos/20261213-220144.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "Dr Lao Belloli",
+    "name": "RYAN HABLA ESPAñol",
     "src": "videos/dr-lao-belloli.mp4",
     "poster": "videos/dr-lao-belloli.jpg",
     "width": 478,
     "height": 850
   },
   {
-    "name": "IMG 0294",
+    "name": "Nico *_*",
     "src": "videos/img-0294.mp4",
     "poster": "videos/img-0294.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "IMG 0295",
+    "name": "Cami :D",
     "src": "videos/img-0295.mp4",
     "poster": "videos/img-0295.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "IMG 3697",
-    "src": "videos/img-3697.mp4",
-    "poster": "videos/img-3697.jpg",
-    "width": 720,
-    "height": 1280
-  },
-  {
-    "name": "IMG 3698",
+    "name": "Better luck next time!_blooper2",
     "src": "videos/img-3698.mp4",
     "poster": "videos/img-3698.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "IMG 3699",
+    "name": "Better luck next time!_blooper",
     "src": "videos/img-3699.mp4",
     "poster": "videos/img-3699.jpg",
     "width": 1280,
     "height": 720
   },
   {
-    "name": "IMG 3700",
+    "name": "Better luck next time!",
     "src": "videos/img-3700.mp4",
     "poster": "videos/img-3700.jpg",
     "width": 1280,
     "height": 720
   },
   {
-    "name": "IMG 3701",
+    "name": "SUCCESS!",
     "src": "videos/img-3701.mp4",
     "poster": "videos/img-3701.jpg",
     "width": 1280,
     "height": 720
   },
   {
-    "name": "IMG 3705",
+    "name": "Nemo etais francais?",
     "src": "videos/img-3705.mp4",
     "poster": "videos/img-3705.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "IMG 3706",
-    "src": "videos/img-3706.mp4",
-    "poster": "videos/img-3706.jpg",
-    "width": 1280,
-    "height": 720
-  },
-  {
-    "name": "IMG 3707",
+    "name": "BELL CONJURES SATAN",
     "src": "videos/img-3707.mp4",
     "poster": "videos/img-3707.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "IMG 3708",
-    "src": "videos/img-3708.mp4",
-    "poster": "videos/img-3708.jpg",
-    "width": 720,
-    "height": 1280
-  },
-  {
-    "name": "IMG 3709",
+    "name": "Ada says dirty things",
     "src": "videos/img-3709.mp4",
     "poster": "videos/img-3709.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "IMG 6803",
+    "name": "Vane ^^",
     "src": "videos/img-6803.mp4",
     "poster": "videos/img-6803.jpg",
     "width": 720,
@@ -147,7 +112,7 @@ const VIDEOS = [
     "height": 720
   },
   {
-    "name": "PXL 20261214 023734324",
+    "name": "Joacoooooooo",
     "src": "videos/pxl-20261214-023734324.mp4",
     "poster": "videos/pxl-20261214-023734324.jpg",
     "width": 720,
@@ -161,7 +126,7 @@ const VIDEOS = [
     "height": 1280
   },
   {
-    "name": "WhatsApp Video 2026 12 13 at 17.37.11",
+    "name": "Otro Jaco",
     "src": "videos/whatsapp-video-2026-12-13-at-17-37-11.mp4",
     "poster": "videos/whatsapp-video-2026-12-13-at-17-37-11.jpg",
     "width": 1024,
@@ -175,25 +140,18 @@ const VIDEOS = [
     "height": 1280
   },
   {
-    "name": "20261214 202825",
+    "name": "Alkil",
     "src": "videos/20261214-202825.mp4",
     "poster": "videos/20261214-202825.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "20261214 202932",
+    "name": "AlkanIdil",
     "src": "videos/20261214-202932.mp4",
     "poster": "videos/20261214-202932.jpg",
     "width": 720,
     "height": 1280
-  },
-  {
-    "name": "Alkil",
-    "src": "videos/alkil.mp4",
-    "poster": "videos/alkil.jpg",
-    "width": 576,
-    "height": 1024
   },
   {
     "name": "Basak",
@@ -203,70 +161,63 @@ const VIDEOS = [
     "height": 850
   },
   {
-    "name": "Dr Lao",
+    "name": "MBB Bunker 2 Dr Lao",
     "src": "videos/dr-lao.mp4",
     "poster": "videos/dr-lao.jpg",
     "width": 1024,
     "height": 576
   },
   {
-    "name": "IMG 1430",
+    "name": "Marchis",
     "src": "videos/img-1430.mp4",
     "poster": "videos/img-1430.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "IdilAlkan 1",
-    "src": "videos/idilalkan-1.mp4",
-    "poster": "videos/idilalkan-1.jpg",
-    "width": 576,
-    "height": 1024
-  },
-  {
-    "name": "PXL 20261214 205741118",
+    "name": "Manon et Chien 1",
     "src": "videos/pxl-20261214-205741118.mp4",
     "poster": "videos/pxl-20261214-205741118.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "PXL 20261214 205946697",
+    "name": "Manon reflet sur son chien",
     "src": "videos/pxl-20261214-205946697.mp4",
     "poster": "videos/pxl-20261214-205946697.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "PXL 20261214 210014160",
+    "name": "Un chien sur une Manon",
     "src": "videos/pxl-20261214-210014160.mp4",
     "poster": "videos/pxl-20261214-210014160.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "PXL 20261214 210032220",
+    "name": "Manon explique le final de Lost",
     "src": "videos/pxl-20261214-210032220.mp4",
     "poster": "videos/pxl-20261214-210032220.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "PXL 20261214 210504769",
+    "name": "Manon dit 'plata o plomo'",
     "src": "videos/pxl-20261214-210504769.mp4",
     "poster": "videos/pxl-20261214-210504769.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "VID 20261214 170301618",
+    "name": "<3 EMI Y AMADEO <3",
     "src": "videos/vid-20261214-170301618.mp4",
     "poster": "videos/vid-20261214-170301618.jpg",
     "width": 1280,
     "height": 720
   },
   {
-    "name": "VID 20261214 234343276",
+    "name": "Un Herzog Afeitado",
     "src": "videos/vid-20261214-234343276.mp4",
     "poster": "videos/vid-20261214-234343276.jpg",
     "width": 720,
