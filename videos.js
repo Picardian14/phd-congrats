@@ -21,7 +21,7 @@ const VIDEOS = [
     "height": 720
   },
   {
-    "name": "Meli",
+    "name": "Meli tiene frío y por eso te quiere mucho",
     "src": "videos/20261213-220144.mp4",
     "poster": "videos/20261213-220144.jpg",
     "width": 720,
@@ -105,35 +105,28 @@ const VIDEOS = [
     "height": 1280
   },
   {
-    "name": "Jaco",
+    "name": "Jaco (parece que estas maquillado Jaco k onda eso)",
     "src": "videos/jaco.mp4",
     "poster": "videos/jaco.jpg",
     "width": 1280,
     "height": 720
   },
   {
-    "name": "Joacoooooooo",
+    "name": "Joaco y ese punto rojo en sus anteojos",
     "src": "videos/pxl-20261214-023734324.mp4",
     "poster": "videos/pxl-20261214-023734324.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "Saludo de Ana",
+    "name": "Saludo de Ana uwu",
     "src": "videos/saludo-de-ana.mp4",
     "poster": "videos/saludo-de-ana.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "Otro Jaco",
-    "src": "videos/whatsapp-video-2026-12-13-at-17-37-11.mp4",
-    "poster": "videos/whatsapp-video-2026-12-13-at-17-37-11.jpg",
-    "width": 1024,
-    "height": 576
-  },
-  {
-    "name": "saludo ale",
+    "name": "un dos tres aplausos d'ale",
     "src": "videos/saludo-ale.mp4",
     "poster": "videos/saludo-ale.jpg",
     "width": 720,
@@ -154,7 +147,7 @@ const VIDEOS = [
     "height": 1280
   },
   {
-    "name": "Basak",
+    "name": "Basak makes magic",
     "src": "videos/basak.mp4",
     "poster": "videos/basak.jpg",
     "width": 478,
@@ -168,21 +161,21 @@ const VIDEOS = [
     "height": 576
   },
   {
-    "name": "Marchis",
+    "name": "Marchis :)",
     "src": "videos/img-1430.mp4",
     "poster": "videos/img-1430.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "Manon et Chien 1",
+    "name": "Manon demuestra su taxonomía etológica",
     "src": "videos/pxl-20261214-205741118.mp4",
     "poster": "videos/pxl-20261214-205741118.jpg",
     "width": 720,
     "height": 1280
   },
   {
-    "name": "Manon reflet sur son chien",
+    "name": "Manon también habla español",
     "src": "videos/pxl-20261214-205946697.mp4",
     "poster": "videos/pxl-20261214-205946697.jpg",
     "width": 720,
@@ -196,7 +189,7 @@ const VIDEOS = [
     "height": 1280
   },
   {
-    "name": "Manon explique le final de Lost",
+    "name": "<3 un-besos-antes-de-dormir <3",
     "src": "videos/pxl-20261214-210032220.mp4",
     "poster": "videos/pxl-20261214-210032220.jpg",
     "width": 720,
@@ -217,7 +210,7 @@ const VIDEOS = [
     "height": 720
   },
   {
-    "name": "Un Herzog Afeitado",
+    "name": "TODOS HACEN",
     "src": "videos/vid-20261214-234343276.mp4",
     "poster": "videos/vid-20261214-234343276.jpg",
     "width": 720,
