@@ -243,5 +243,19 @@ const VIDEOS = [
     "poster": "videos/thomas-uruguayoo.jpg",
     "width": 576,
     "height": 1024
+  },
+  {
+    "name": "FROMTHEOTHERSIDE",
+    "src": "videos/fromtheotherside.mp4",
+    "poster": "videos/fromtheotherside.jpg",
+    "width": 478,
+    "height": 850
+  },
+  {
+    "name": "MeDejasteVolado",
+    "src": "videos/medejastevolado.mp4",
+    "poster": "videos/medejastevolado.jpg",
+    "width": 720,
+    "height": 1280
   }
 ];
