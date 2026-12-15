@@ -82,6 +82,10 @@ def caption_and_slug(stem):
 
 
 # ---- Load: credentials, what we have seen before, what is in Drive now
+if not os.environ.get("GDRIVE_SERVICE_ACCOUNT_JSON"):
+    # Not set up yet (see README.md): do nothing rather than fail every hour
+    print("GDRIVE_SERVICE_ACCOUNT_JSON is not set; nothing to do.")
+    sys.exit(0)
 key = json.loads(os.environ["GDRIVE_SERVICE_ACCOUNT_JSON"])
 creds = service_account.Credentials.from_service_account_info(
     key, scopes=["https://www.googleapis.com/auth/drive.readonly"])
