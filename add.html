@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send a video for Dr. Lao</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main.upload { max-width: 32rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; text-align: center; }
+    main.upload h1 { font-size: clamp(1.6rem, 6vw, 2.4rem); margin: 0 0 0.5rem; }
+    main.upload p { font-size: 1.1rem; opacity: 0.8; }
+    .field { display: block; text-align: left; margin: 1.5rem 0 0; font-size: 1.1rem; }
+    .field input[type="text"] {
+      display: block; width: 100%; margin-top: 0.4rem; padding: 0.7rem 0.9rem;
+      font: inherit; color: var(--text); background: #1d2030; border: 1px solid #3a3f55; border-radius: 10px;
+    }
+    /* The real file input is hidden; the big round + is its label, which is easier to hit on a phone */
+    #file { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .plus {
+      display: flex; align-items: center; justify-content: center;
+      width: 7rem; height: 7rem; margin: 2rem auto 0.5rem;
+      font-family: system-ui, sans-serif; font-size: 4.5rem; font-weight: 300; line-height: 1;
+      color: var(--bg); background: var(--accent);
+      border-radius: 50%; cursor: pointer; user-select: none;
+    }
+    .plus.busy { opacity: 0.4; pointer-events: none; }
+    #status { list-style: none; padding: 0; margin: 1.5rem 0 0; text-align: left; }
+    #status li { margin: 0 0 1rem; font-size: 1rem; }
+    #status progress { width: 100%; height: 0.9rem; accent-color: var(--accent); }
+    #status .error { color: #ff8a7a; }
+  </style>
+</head>
+<body>
+  <main class="upload">
+    <h1>Send a video for Dr.&nbsp;Lao</h1>
+    <p>Pick a video from your phone. It goes straight to the organisers; nobody else sees it until it's on the page.</p>
+
+    <label class="field">Your name (shown under your video)
+      <input id="name" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Anna Schmidt">
+    </label>
+
+    <label class="plus" for="file" aria-label="Choose a video">+</label>
+    <input id="file" type="file" accept="video/*" multiple>
+    <p class="hint">Tap + to choose one or more videos.</p>
+
+    <ul id="status"></ul>
+  </main>
+
+  <script>
+    // Address of the Apps Script web app (see upload/README.md). Paste it here after deploying.
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyRYidX2-5tHrol3ohnoOeGctPFQtBv3L5_mgBvDI6yBfrPU8ZIphDbRiWc6aR2TyZ2/exec";
+
+    // Drive wants pieces in multiples of 256 KB. 8 MB keeps each request well under Apps Script's
+    // ~50 MB limit even after base64 (+33%), while needing few round trips for a phone video.
+    const CHUNK_BYTES = 8 * 1024 * 1024;
+    const RETRIES = 4;
+
+    const nameInput = document.getElementById("name");
+    const fileInput = document.getElementById("file");
+    const plus = document.querySelector(".plus");
+    const statusList = document.getElementById("status");
+
+    fileInput.addEventListener("change", async () => {
+      const person = nameInput.value.trim();
+      if (!person) {
+        fileInput.value = "";
+        alert("Please write your name first, so we know who the video is from.");
+        nameInput.focus();
+        return;
+      }
+      const files = [...fileInput.files];
+      fileInput.value = "";
+      plus.classList.add("busy");
+      for (let i = 0; i < files.length; i++) {
+        // The file name becomes the caption, so name it after the person: "Anna Schmidt.mov", "Anna Schmidt 2.mov"
+        const ext = (files[i].name.match(/\.[^.]+$/) || [".mp4"])[0];
+        const label = files.length > 1 ? `${person} ${i + 1}` : person;
+        await uploadWithStatus(files[i], label + ext);
+      }
+      plus.classList.remove("busy");
+    });
+
+    async function uploadWithStatus(file, driveName) {
+      const li = document.createElement("li");
+      const text = document.createElement("div");
+      const bar = document.createElement("progress");
+      bar.max = file.size;
+      bar.value = 0;
+      text.textContent = `${file.name}: starting…`;
+      li.append(text, bar);
+      statusList.append(li);
+      // Leaving the page would stop the upload, so warn about it while one is running
+      window.onbeforeunload = () => true;
+      try {
+        await upload(file, driveName, (sent) => {
+          bar.value = sent;
+          text.textContent = `${file.name}: ${Math.floor((100 * sent) / file.size)}%`;
+        });
+        text.textContent = `${file.name}: sent. Thank you!`;
+        bar.value = file.size;
+      } catch (err) {
+        text.textContent = `${file.name}: failed (${err.message}). Please try again.`;
+        text.className = "error";
+        bar.remove();
+      }
+      window.onbeforeunload = null;
+    }
+
+    async function upload(file, driveName, onProgress) {
+      // Some phones report no type for .mov files; Drive still needs one
+      const mimeType = file.type || "video/quicktime";
+      const { session } = await callScript({ action: "start", name: driveName, mimeType, size: file.size });
+
+      let offset = 0;
+      while (true) {
+        const piece = file.slice(offset, offset + CHUNK_BYTES);
+        const data = await toBase64(piece);
+        const reply = await callScript({ action: "chunk", session, offset, total: file.size, data });
+        if (reply.done) return;
+        // Continue from what Drive actually stored, not from what we think we sent
+        offset = reply.next;
+        onProgress(offset);
+      }
+    }
+
+    // POST as plain text: the browser then sends it without a CORS pre-check, which Apps Script can't answer
+    async function callScript(body) {
+      let lastError;
+      for (let attempt = 0; attempt <= RETRIES; attempt++) {
+        try {
+          const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(body) });
+          const reply = await res.json();
+          if (reply.error) throw new Error(reply.error);
+          return reply;
+        } catch (err) {
+          lastError = err;
+          await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));  // wait longer each time
+        }
+      }
+      throw lastError;
+    }
+
+    function toBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",")[1]);  // drop the "data:...;base64," prefix
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(blob);
+      });
+    }
+  </script>
+</body>
+</html>

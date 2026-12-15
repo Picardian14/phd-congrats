@@ -12,6 +12,11 @@ Plain HTML/CSS/JS, served by GitHub Pages.
    of `videos.js`. Captions you edited and the order of existing entries are kept.
 3. Commit and push. The site updates in a minute or two.
 
+## Letting friends upload from their phone
+
+`add.html` is an upload page with a big + button that sends videos straight to the Drive
+folder. It needs a one-time Google Apps Script setup: see `upload/README.md`.
+
 ## Removing a video
 
 Delete its block in `videos.js` and its `.mp4` and `.jpg` in `videos/`. Also remove the raw
