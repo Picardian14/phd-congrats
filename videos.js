@@ -257,5 +257,12 @@ const VIDEOS = [
     "poster": "videos/medejastevolado.jpg",
     "width": 720,
     "height": 1280
+  },
+  {
+    "name": "Kenza miumiuuu",
+    "src": "videos/kenza-miumiuuu.mp4",
+    "poster": "videos/kenza-miumiuuu.jpg",
+    "width": 478,
+    "height": 850
   }
 ];
